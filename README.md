@@ -78,12 +78,6 @@ credentials come from Railway environment variables; share them privately only
 if the reviewer requests them. Do not include production secrets in the public
 repository or submission message.
 
-Before submitting, open the live client, check that public events load, complete
-a test registration if the demo event is seeded, and confirm the health-check
-URL returns a successful response. The assignment brief does not specify a
-submission portal or deadline, so follow the instructions in the hiring email
-for where and when to send these links.
-
 ## Technology stack and database choice
 
 The assignment specifies MongoDB with Mongoose for the backend. MongoDB is a
