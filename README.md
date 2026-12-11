@@ -63,6 +63,27 @@ For Vercel, set the project root directory to `client`, build command to `npm ru
 
 Never commit production credentials. Each package can be installed and deployed independently from its own folder.
 
+## Submission guide
+
+Include these links when submitting the project:
+
+- **Source repository:** https://github.com/gitbhaveshsharma/event-management
+- **Live client:** https://monumental-bublanina-852bdf.netlify.app/
+- **Backend health check:** https://event-management-production-812cfb67.up.railway.app/health
+- **API reference:** https://github.com/gitbhaveshsharma/event-management/blob/main/server/API.md
+
+The demo organization credentials in the seed-data section work only when the
+demo seed has been loaded into the database connected to Railway. Admin
+credentials come from Railway environment variables; share them privately only
+if the reviewer requests them. Do not include production secrets in the public
+repository or submission message.
+
+Before submitting, open the live client, check that public events load, complete
+a test registration if the demo event is seeded, and confirm the health-check
+URL returns a successful response. The assignment brief does not specify a
+submission portal or deadline, so follow the instructions in the hiring email
+for where and when to send these links.
+
 ## Technology stack and database choice
 
 The assignment specifies MongoDB with Mongoose for the backend. MongoDB is a
