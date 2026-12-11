@@ -294,9 +294,11 @@ select:focus-visible {
   padding: 39px 42px 60px;
 }
 .mobile-menu,
-.mobile-close,
 .mobile-scrim {
   display: none;
+}
+.sidebar-close {
+  display: grid;
 }
 .navigation-toggle {
   display: grid;
@@ -2129,7 +2131,7 @@ select:focus-visible {
     display: none;
   }
   .mobile-menu,
-  .mobile-close {
+  .sidebar-close {
     display: grid;
   }
   .mobile-scrim {

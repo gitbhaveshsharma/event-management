@@ -37,6 +37,19 @@ export function Shell() {
     if (mobileViewport) setMobile((isOpen) => !isOpen);
     else setCollapsed((isCollapsed) => !isCollapsed);
   };
+  const closeMobileNavigation = () => setMobile(false);
+  const closeSidebar = () => {
+    if (mobileViewport) setMobile(false);
+    else setCollapsed(true);
+  };
+  useEffect(() => {
+    if (!mobile) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMobileNavigation();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobile]);
   const signOut = async () => {
     try {
       await logout();
@@ -54,9 +67,10 @@ export function Shell() {
             <span className="brand-lockup-text">gather</span>
           </NavLink>
           <button
-            className="icon-button mobile-close"
-            aria-label="Close menu"
-            onClick={() => setMobile(false)}
+            className="icon-button sidebar-close"
+            type="button"
+            aria-label={mobileViewport ? "Close menu" : "Hide sidebar"}
+            onClick={closeSidebar}
           >
             <X size={19} />
           </button>
@@ -67,7 +81,7 @@ export function Shell() {
             <NavLink
               key={item.to}
               to={item.to}
-              onClick={() => setMobile(false)}
+              onClick={closeMobileNavigation}
               className={({ isActive }) =>
                 `side-link ${isActive ? "side-link-active" : ""}`
               }
@@ -118,8 +132,9 @@ export function Shell() {
       {mobile && (
         <button
           className="mobile-scrim"
+          type="button"
           aria-label="Close navigation"
-          onClick={() => setMobile(false)}
+          onClick={closeMobileNavigation}
         />
       )}
       <main className="main-area">
@@ -167,6 +182,7 @@ export function Shell() {
   );
 }
 export function MarketingHeader() {
+  const { organization } = useAuth();
   return (
     <header className="marketing-header">
       <NavLink className="brand-lockup" to="/">
@@ -174,7 +190,9 @@ export function MarketingHeader() {
       </NavLink>
       <div className="marketing-links">
         <NavLink to="/events">Events</NavLink>
-        <NavLink to="/login">Sign in</NavLink>
+        <NavLink to={organization ? "/app/dashboard" : "/login"}>
+          {organization ? "Dashboard" : "Sign in"}
+        </NavLink>
         <NavLink className="button button-dark" to="/signup">
           Create your event <Plus size={15} />
         </NavLink>
