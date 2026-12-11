@@ -53,7 +53,7 @@ The seed script creates a demo organization (`demo@example.com` / `DemoPass123!`
 
 ### Backend on Railway
 
-Set the Railway service root directory to `server`. Add the variables from `server/.env.example`, plus production `CLIENT_URL` and `PUBLIC_APP_URL` values, and deploy with `npm start`. Attach MongoDB Atlas. The process binds `0.0.0.0`, trusts one proxy, exposes `/health`, and closes the HTTP server on `SIGTERM`.
+Set the Railway service root directory to `server`. Add the variables from `server/.env.example`, plus `CLIENT_URL=https://theeventbee.netlify.app` and `PUBLIC_APP_URL=https://theeventbee.netlify.app`, and deploy with `npm start`. Attach MongoDB Atlas. The process binds `0.0.0.0`, trusts one proxy, exposes `/health`, and closes the HTTP server on `SIGTERM`.
 
 ### Frontend on Netlify or Vercel
 
@@ -68,7 +68,7 @@ Never commit production credentials. Each package can be installed and deployed 
 Include these links when submitting the project:
 
 - **Source repository:** https://github.com/gitbhaveshsharma/event-management
-- **Live client:** https://monumental-bublanina-852bdf.netlify.app/
+- **Live client:** https://theeventbee.netlify.app/
 - **Backend health check:** https://event-management-production-812cfb67.up.railway.app/health
 - **API reference:** https://github.com/gitbhaveshsharma/event-management/blob/main/server/API.md
 
