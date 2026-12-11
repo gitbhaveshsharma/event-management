@@ -1,2 +1,2 @@
-/api/*  https://your-railway-service.up.railway.app/api/:splat  200
+/api/*  https://event-management-production-812cfb67.up.railway.app/api/:splat  200
 /*      /index.html  200

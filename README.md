@@ -55,9 +55,11 @@ The seed script creates a demo organization (`demo@example.com` / `DemoPass123!`
 
 Set the Railway service root directory to `server`. Add the variables from `server/.env.example`, plus production `CLIENT_URL` and `PUBLIC_APP_URL` values, and deploy with `npm start`. Attach MongoDB Atlas. The process binds `0.0.0.0`, trusts one proxy, exposes `/health`, and closes the HTTP server on `SIGTERM`.
 
-### Frontend on Vercel or Netlify
+### Frontend on Netlify or Vercel
 
-Set the project root directory to `client`, build command to `npm run build`, and output directory to `dist`. `client/vercel.json` and `client/public/_redirects` contain SPA fallback and API proxy rules. Replace `your-railway-service.up.railway.app` in both files with the deployed Railway hostname before publishing. Set `VITE_API_URL=/api` in the client deployment and configure `CLIENT_URL` and `PUBLIC_APP_URL` on Railway to the deployed frontend origin.
+For Netlify, keep the repository root as the site root. The root `netlify.toml` sets `client/` as the build base, runs `npm run build`, and publishes `dist/`, so Netlify serves the compiled assets instead of the TypeScript source. `client/public/_redirects` proxies `/api/*` to the Railway API and sends other routes to the SPA entry point. The client uses `/api`, keeping browser requests on the Netlify origin.
+
+For Vercel, set the project root directory to `client`, build command to `npm run build`, and output directory to `dist`; `client/vercel.json` contains the API rewrite and SPA fallback. Set `CLIENT_URL` and `PUBLIC_APP_URL` on Railway to the deployed frontend origin.
 
 Never commit production credentials. Each package can be installed and deployed independently from its own folder.
 
