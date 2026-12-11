@@ -26,7 +26,7 @@ npm run seed
 npm run dev
 ```
 
-Set `MONGODB_URI` and a long random `JWT_SECRET` in `server/.env`. Configure Cloudinary and Resend to enable image uploads and confirmation email. The API listens at `http://localhost:3000`; `GET /health` is the health check.
+Set `MONGODB_URI` and a long random `JWT_SECRET` in `server/.env`. Configure Cloudinary and Resend as described in [Email and image uploads](#email-and-image-uploads). The API listens at `http://localhost:3000`; `GET /health` is the health check.
 
 The server logs each incoming request and its response status and duration. Development output is human-readable; production output is structured JSON. Set `LOG_LEVEL` in `server/.env` to adjust detail (`debug`, `info`, `warn`, or `error`). Request bodies, passwords, cookies, and authorization headers are not logged.
 
@@ -44,6 +44,22 @@ npm run dev
 Vite runs at `http://localhost:5173` and proxies `/api` to the local API. Keep `VITE_API_URL=/api` for local development so browser requests use same-origin cookies.
 
 From `client/`, run `npm run typecheck`, `npm run lint`, `npm run format:check`, or `npm run build` as needed. From `server/`, run `npm test` with `MONGODB_URI_TEST` pointed at a disposable MongoDB database. The tests create and remove their own `Platform Test` records.
+
+## Email and image uploads
+
+The API uses **Resend** to send the HTML registration confirmation email after a successful event registration. The email includes the event link, date and location, ticket, registration ID, and the organizer's contact details when provided. Delivery status is recorded on the registration and organizers can resend the message from the participant list.
+
+Configure these variables in `server/.env` for local development and in the Railway service for production:
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Resend API key used by the server to send confirmation messages. |
+| `EMAIL_FROM` | Sender name and address, for example `Gather Events <tickets@your-domain.example>`. Configure this sender with Resend before using it for production mail. |
+| `PUBLIC_APP_URL` | Public client origin used to build the event link in the confirmation email. |
+
+The API uses **Cloudinary** for uploaded organization logos, event logos and banners, and page-builder images. Multer accepts JPEG, PNG, WebP, and GIF files up to 5 MB; the server sends them to Cloudinary and saves the resulting secure image URL with the relevant record.
+
+Set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` from your Cloudinary account in `server/.env` and Railway. Keep the API key and secret private. If Resend is not configured or delivery fails, the registration email status is marked failed. If `CLOUDINARY_CLOUD_NAME` is missing, image uploads return an upload-unavailable error; invalid Cloudinary credentials also cause uploads to fail. The rest of the application can still run.
 
 ## Seed data
 
