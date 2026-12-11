@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+dist/
+.vercel/
+.netlify/
+*.tsbuildinfo
+*.log
+.DS_Store
